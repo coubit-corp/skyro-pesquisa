@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1080">
+  <title>Skyro | Story Instagram</title>
+  <style>
+    :root {
+      --navy: #13294B;
+      --navy-dark: #0B1A33;
+      --ink: #0B0F14;
+      --white: #FFFFFF;
+      --soft: #8FA8CC;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1080px; height: 1920px; overflow: hidden; }
+    body {
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(170deg, var(--navy) 0%, var(--navy-dark) 55%, var(--ink) 100%);
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 130px 90px 140px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 54px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+    .mark {
+      width: 66px;
+      height: 66px;
+      border-radius: 20px;
+      border: 5px solid var(--white);
+      position: relative;
+      transform: rotate(-8deg);
+    }
+    .mark::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--white);
+      top: 14px;
+      left: 14px;
+    }
+    .tag {
+      display: inline-block;
+      margin-top: 40px;
+      font-size: 34px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--white);
+      padding: 14px 30px;
+      border-radius: 999px;
+      letter-spacing: 1px;
+    }
+    h1 {
+      font-size: 150px;
+      line-height: 0.98;
+      font-weight: 800;
+      letter-spacing: -3px;
+      margin-top: 60px;
+    }
+    h1 span { color: var(--soft); }
+    .lead {
+      margin-top: 50px;
+      font-size: 46px;
+      line-height: 1.4;
+      color: #DCE4F0;
+      max-width: 880px;
+    }
+    .pillars {
+      margin: 70px 0 64px;
+      display: grid;
+      gap: 22px;
+    }
+    .pillar {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid rgba(143, 168, 204, 0.35);
+      border-radius: 30px;
+      padding: 30px 38px;
+      font-size: 44px;
+      font-weight: 700;
+    }
+    .pillar small {
+      display: block;
+      font-size: 28px;
+      font-weight: 500;
+      color: var(--soft);
+      margin-top: 4px;
+    }
+    .emoji { font-size: 64px; }
+    .cta {
+      background: var(--white);
+      color: var(--navy);
+      border-radius: 36px;
+      padding: 44px 50px;
+      text-align: center;
+    }
+    .cta strong {
+      display: block;
+      font-size: 64px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+    .cta span {
+      display: block;
+      margin-top: 10px;
+      font-size: 36px;
+      font-weight: 600;
+      color: var(--navy-dark);
+    }
+    .foot {
+      margin-top: 36px;
+      text-align: center;
+      font-size: 30px;
+      color: var(--soft);
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <div class="brand"><span class="mark" aria-hidden="true"></span>Skyro</div>
+    <div class="tag">Pesquisa rápida · 3 minutos</div>
+    <h1>Ajude a criar a <span>Skyro</span></h1>
+    <p class="lead">Estamos desenvolvendo uma plataforma de autocuidado. Queremos ouvir você antes de construir.</p>
+  </div>
+
+  <div class="pillars">
+    <div class="pillar"><span class="emoji" aria-hidden="true">🏋️</span><div>Corpo<small>Atividade física e personal</small></div></div>
+    <div class="pillar"><span class="emoji" aria-hidden="true">🧠</span><div>Mente<small>Psicólogos e equilíbrio emocional</small></div></div>
+    <div class="pillar"><span class="emoji" aria-hidden="true">🥗</span><div>Alimentação<small>Nutricionistas e hábitos</small></div></div>
+  </div>
+
+  <div>
+    <div class="cta">
+      <strong>Responda agora</strong>
+      <span>Link na bio</span>
+    </div>
+    <p class="foot">PROFISSIONAIS E USUÁRIOS · COUBIT</p>
+  </div>
+</body>
+</html>
