@@ -1,9 +1,8 @@
 /*
  * Conteúdo da pesquisa Skyro.
  * Para mudar textos, perguntas ou opções, edite este arquivo.
- * As perguntas que têm campo correspondente no Google Forms estão mapeadas
- * em config.js (googleForms). Perguntas sem campo lá só ficam salvas no
- * navegador e no endpoint, se houver.
+ * Cada pergunta precisa ter um campo correspondente no Google Forms,
+ * mapeado em config.js (googleForms), senão a resposta não é enviada.
  *
  * Tipos de pergunta:
  *   "single" -> escolha única
@@ -103,64 +102,6 @@ window.SKYRO_PESQUISA = {
           tipo: "single",
           texto: "Você teria interesse em testar gratuitamente uma primeira versão do Skyro?",
           opcoes: ["Sim", "Talvez", "Não"]
-        },
-        {
-          id: "clientes_por_semana",
-          tipo: "single",
-          texto: "Quantos clientes ativos você atende por semana?",
-          opcoes: ["Até 5", "De 6 a 15", "De 16 a 30", "Mais de 30"]
-        },
-        {
-          id: "tempo_administrativo",
-          tipo: "single",
-          texto: "Quanto tempo por semana você gasta com agendamentos, mensagens e cobranças?",
-          opcoes: ["Menos de 1 hora", "De 1 a 3 horas", "De 3 a 6 horas", "Mais de 6 horas"]
-        },
-        {
-          id: "perdeu_clientes",
-          tipo: "single",
-          texto: "Você já perdeu clientes ou horários por falta de organização?",
-          opcoes: ["Sim, com frequência", "Às vezes", "Nunca"]
-        },
-        {
-          id: "o_que_atrai_cliente",
-          tipo: "multi",
-          texto: "O que mais pesa para um cliente novo escolher você?",
-          dica: "Pode marcar mais de uma opção.",
-          opcoes: ["Preço", "Indicação", "Avaliações", "Proximidade", "Especialidade", "Outro"]
-        },
-        {
-          id: "informacoes_acompanhar",
-          tipo: "multi",
-          texto: "Que tipo de informação do cliente você gostaria de acompanhar na plataforma?",
-          dica: "Pode marcar mais de uma opção.",
-          opcoes: ["Evolução", "Metas", "Histórico de atendimentos", "Treinos ou planos alimentares", "Outro"]
-        },
-        {
-          id: "perfil_publico",
-          tipo: "single",
-          texto: "Você usaria um perfil público com agenda online para receber agendamentos?",
-          opcoes: ["Sim", "Talvez", "Não"]
-        },
-        {
-          id: "barreiras_adocao",
-          tipo: "multi",
-          texto: "Quais são as principais barreiras para você adotar uma nova ferramenta?",
-          dica: "Pode marcar mais de uma opção.",
-          opcoes: ["Tempo para aprender", "Custo", "Medo de perder clientes", "Falta de integração com WhatsApp", "Outro"]
-        },
-        {
-          id: "cidade_estado",
-          tipo: "text",
-          texto: "Qual é a sua cidade e estado?",
-          placeholder: "Ex.: São Paulo - SP",
-          opcional: true
-        },
-        {
-          id: "convite_teste_antes_lancamento",
-          tipo: "single",
-          texto: "Você aceitaria receber um convite para testar a Skyro antes do lançamento?",
-          opcoes: ["Sim", "Não"]
         },
         {
           id: "contato_nome",
@@ -298,44 +239,6 @@ window.SKYRO_PESQUISA = {
           texto: "15. Você autoriza a Coubit a entrar em contato sobre os testes do Skyro?",
           opcoes: ["Sim, autorizo", "Não autorizo"],
           opcional: true
-        },
-        {
-          id: "formato_atendimento",
-          tipo: "single",
-          texto: "Você prefere atendimento presencial, online ou os dois?",
-          opcoes: ["Presencial", "Online", "Os dois"]
-        },
-        {
-          id: "disposicao_pagar_usuario",
-          tipo: "single",
-          texto: "Quanto você pagaria por mês por uma plataforma que reúne profissionais e acompanhamento?",
-          opcoes: ["Até R$ 19,90", "De R$ 20,00 a R$ 39,90", "De R$ 40,00 a R$ 59,90", "R$ 60,00 ou mais", "Não pagaria"]
-        },
-        {
-          id: "um_app_ou_varios",
-          tipo: "single",
-          texto: "Você preferiria cuidar do corpo, da mente e da alimentação em um só app, ou em apps separados?",
-          opcoes: ["Em um só app", "Em apps separados", "Tanto faz"]
-        },
-        {
-          id: "mudaria_na_saude",
-          tipo: "text",
-          texto: "Se pudesse mudar uma coisa na forma como cuida da sua saúde hoje, o que seria?",
-          placeholder: "Escreva com suas palavras",
-          opcional: true
-        },
-        {
-          id: "cidade_estado",
-          tipo: "text",
-          texto: "Qual é a sua cidade e estado?",
-          placeholder: "Ex.: São Paulo - SP",
-          opcional: true
-        },
-        {
-          id: "convite_teste_antes_lancamento",
-          tipo: "single",
-          texto: "Você aceitaria receber um convite para testar a Skyro antes do lançamento?",
-          opcoes: ["Sim", "Não"]
         }
       ]
     }
