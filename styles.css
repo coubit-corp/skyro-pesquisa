@@ -4,40 +4,48 @@
    ajustar à identidade visual oficial do app.
    ========================================================== */
 :root {
-  --brand: #0E8FA3;          /* cor principal (teal do céu) */
-  --brand-dark: #0A6B7C;
-  --sky-1: #7DD3E8;          /* gradiente de céu */
-  --sky-2: #2BB3C9;
-  --accent: #F5B942;         /* destaque quente */
-  --ink: #15303A;            /* texto principal */
-  --muted: #5B6F78;          /* texto secundário */
-  --bg: #F3FAFB;            /* fundo da página */
+  --brand: #13294B;          /* azul escuro (cor principal) */
+  --brand-dark: #0B1A33;
+  --sky-1: #3C5A85;          /* gradiente do topo */
+  --sky-2: #2B4A78;
+  --accent: #8FA8CC;         /* destaque suave em azul claro */
+  --ink: #0B0F14;            /* texto principal: quase preto */
+  --muted: #5A6470;          /* texto secundário */
+  --bg: #F5F6F8;             /* fundo da página */
   --card: #FFFFFF;
-  --line: #D3E8ED;
-  --ok: #1E9E6A;
-  --error: #C2412D;
-  --radius: 18px;
-  --shadow: 0 10px 30px rgba(14, 143, 163, 0.12);
+  --line: #DADFE6;
+  --ok: #1F6F4A;
+  --error: #B23A2E;
+  --radius: 16px;
+  --shadow: 0 10px 30px rgba(11, 26, 51, 0.10);
   --font: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --ink: #E8F6F8;
-    --muted: #9FBAC2;
-    --bg: #0B1D23;
-    --card: #12292F;
-    --line: #20444D;
+    --brand: #8FA8CC;
+    --brand-dark: #C9D6EA;
+    --sky-1: #1C3558;
+    --sky-2: #223F68;
+    --ink: #F2F4F7;
+    --muted: #9AA4B2;
+    --bg: #0A0D12;
+    --card: #12161D;
+    --line: #262D38;
     --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
   }
 }
 
 :root[data-theme="dark"] {
-  --ink: #E8F6F8;
-  --muted: #9FBAC2;
-  --bg: #0B1D23;
-  --card: #12292F;
-  --line: #20444D;
+  --brand: #8FA8CC;
+  --brand-dark: #C9D6EA;
+  --sky-1: #1C3558;
+  --sky-2: #223F68;
+  --ink: #F2F4F7;
+  --muted: #9AA4B2;
+  --bg: #0A0D12;
+  --card: #12161D;
+  --line: #262D38;
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 
@@ -410,7 +418,7 @@ textarea:focus {
   place-items: center;
   font-size: 36px;
   color: #fff;
-  background: linear-gradient(135deg, var(--ok), #16805A);
+  background: linear-gradient(135deg, var(--brand), var(--brand-dark));
 }
 
 .group-box {
