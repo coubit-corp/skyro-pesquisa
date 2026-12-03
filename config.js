@@ -39,6 +39,7 @@ window.SKYRO_CONFIG = {
 
     usuario: {
       action: "https://docs.google.com/forms/d/e/1FAIpQLSdmDHJTb6RaH-nebSgc32VJG6-iy52BDwemmsKLrtDPitaAnQ/formResponse",
+      paginas: "0,1,2,3",
       campos: {
         faixa_etaria: { entry: "entry.1747060308", opcoes: ["Menos de 18 anos", "18 a 24 anos", "25 a 34 anos", "35 a 44 anos", "45 a 59 anos", "60 anos ou mais"] },
         areas_bem_estar: { entry: "entry.1771193267", opcoes: ["Corpo (atividade física e condicionamento)", "Mente (saúde emocional e equilíbrio)", "Alimentação (hábitos alimentares e nutrição)", "Nenhuma no momento", "Outra"] },

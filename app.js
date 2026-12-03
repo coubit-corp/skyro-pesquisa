@@ -356,7 +356,8 @@
 
     var body = new URLSearchParams();
     body.append("fvv", "1");
-    body.append("pageHistory", "0");
+    // Formulários com várias páginas exigem a sequência das páginas visitadas.
+    body.append("pageHistory", gf.paginas || "0");
 
     pesquisa(tipo).questions.forEach(function (q) {
       var campo = gf.campos[q.id];
