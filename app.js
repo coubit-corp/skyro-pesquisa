@@ -320,7 +320,8 @@
     var registro = montarRegistro(tipo);
     salvarLocal(registro);
 
-    enviarRemoto(registro).then(function () {
+    var google = montarGoogle(tipo);
+    Promise.all([enviarRemoto(registro), enviarGoogle(google)]).then(function () {
       state.enviando = false;
       location.hash = "#/obrigado/" + tipo;
     });
@@ -345,6 +346,53 @@
       enviadoEm: new Date().toISOString(),
       respostas: respostas
     };
+  }
+
+  // Monta o envio para o Google Form: cada resposta vai para o campo (entry)
+  // correspondente, com a opção do Forms na mesma posição da opção do site.
+  function montarGoogle(tipo) {
+    var gf = CFG.googleForms && CFG.googleForms[tipo];
+    if (!gf || !gf.action) return null;
+
+    var body = new URLSearchParams();
+    body.append("fvv", "1");
+    body.append("pageHistory", "0");
+
+    pesquisa(tipo).questions.forEach(function (q) {
+      var campo = gf.campos[q.id];
+      if (!campo) return;
+      var r = state.respostas[q.id];
+
+      if (q.tipo === "text") {
+        var texto = (r || "").trim();
+        if (texto) body.append(campo.entry, texto);
+        return;
+      }
+
+      var lista = Array.isArray(r) ? r : (r ? [r] : []);
+      lista.forEach(function (valor) {
+        var g = campo.opcoes[q.opcoes.indexOf(valor)];
+        if (g == null || g === "") {
+          body.append(campo.entry, "__other_option__");
+          body.append(campo.entry + ".other_option_response", (state.outros[q.id] || "").trim());
+        } else {
+          body.append(campo.entry, g);
+        }
+      });
+    });
+
+    return { action: gf.action, body: body };
+  }
+
+  function enviarGoogle(envio) {
+    if (!envio) return Promise.resolve();
+    return fetch(envio.action, {
+      method: "POST",
+      mode: "no-cors",
+      body: envio.body
+    }).catch(function (err) {
+      console.warn("Não foi possível enviar ao Google Forms:", err);
+    });
   }
 
   function salvarLocal(registro) {

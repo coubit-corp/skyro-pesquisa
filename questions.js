@@ -1,14 +1,17 @@
 /*
  * Conteúdo da pesquisa Skyro.
- * Para mudar textos, perguntas ou opções, edite apenas este arquivo.
+ * Para mudar textos, perguntas ou opções, edite este arquivo.
+ * As perguntas que têm campo correspondente no Google Forms estão mapeadas
+ * em config.js (googleForms). Perguntas sem campo lá só ficam salvas no
+ * navegador e no endpoint, se houver.
  *
  * Tipos de pergunta:
- *   "single" -> escolha única (rádio)
- *   "multi"  -> múltipla escolha (checkbox)
+ *   "single" -> escolha única
+ *   "multi"  -> múltipla escolha
  *   "text"   -> resposta livre
  *
  * Opção com o texto exato "Outro" libera um campo para descrever a resposta.
- * Perguntas com optional: true podem ser deixadas em branco.
+ * Perguntas com opcional: true podem ser deixadas em branco.
  */
 window.SKYRO_PESQUISA = {
   whatsapp: {
@@ -198,41 +201,103 @@ window.SKYRO_PESQUISA = {
         {
           id: "faixa_etaria",
           tipo: "single",
-          texto: "Qual é a sua faixa etária?",
+          texto: "1. Qual é a sua faixa etária?",
           opcoes: ["Menos de 18 anos", "18 a 24 anos", "25 a 34 anos", "35 a 44 anos", "45 a 59 anos", "60 anos ou mais"]
         },
         {
           id: "areas_bem_estar",
           tipo: "multi",
-          texto: "Quais áreas do seu bem-estar você mais busca melhorar?",
+          texto: "2. Quais áreas do seu bem-estar você mais busca melhorar?",
           dica: "Pode marcar mais de uma opção.",
-          opcoes: ["Corpo (atividade física e condicionamento)", "Mente (saúde emocional e equilíbrio)", "Alimentação (hábitos alimentares e nutrição)", "Nenhuma no momento", "Outro"]
+          opcoes: ["Corpo (atividade física e condicionamento)", "Mente (saúde emocional e equilíbrio)", "Alimentação (hábitos alimentares e nutrição)", "Nenhuma no momento", "Outra"]
         },
         {
-          id: "tentou_com_profissional",
-          tipo: "single",
-          texto: "Você já tentou cuidar da sua saúde com ajuda de um profissional?",
-          opcoes: ["Sim, ainda faço", "Sim, mas parei", "Nunca tentei"]
-        },
-        {
-          id: "impedimentos_rotina",
+          id: "acompanhamento_profissional",
           tipo: "multi",
-          texto: "O que mais te impede de manter uma rotina de autocuidado?",
+          texto: "3. Atualmente, você faz acompanhamento com algum profissional?",
           dica: "Pode marcar mais de uma opção.",
-          opcoes: ["Falta de tempo", "Falta de motivação", "Não sei por onde começar", "Custo", "Falta de orientação", "Outro"]
+          opcoes: ["Psicólogo(a)", "Nutricionista", "Personal trainer", "Outro profissional", "Não faço acompanhamento"]
         },
         {
-          id: "dificuldade_achar_profissional",
-          tipo: "single",
-          texto: "Você sente dificuldade para encontrar profissionais de confiança?",
-          opcoes: ["Sim", "Às vezes", "Não"]
-        },
-        {
-          id: "recursos_uteis",
+          id: "dificuldade_autocuidado",
           tipo: "multi",
-          texto: "Quais recursos te ajudariam mais?",
+          texto: "4. Qual sua maior dificuldade para manter o autocuidado?",
           dica: "Pode marcar mais de uma opção.",
-          opcoes: ["Lembretes", "Metas", "Agendar consultas", "Acompanhar evolução", "Conversar com o profissional", "Receber planos", "Outro"]
+          opcoes: ["Falta de tempo", "Falta de motivação ou constância", "Encontrar profissionais de confiança", "Custo dos serviços", "Organizar minha rotina", "Não enfrento dificuldades", "Outro"]
+        },
+        {
+          id: "tentou_mudar_habito",
+          tipo: "single",
+          texto: "5. Nos últimos 3 meses, você tentou melhorar algum hábito e teve dificuldades para continuar?",
+          opcoes: ["Sim, várias vezes", "Sim, uma vez", "Não, consegui manter", "Não tentei mudar nenhum hábito"]
+        },
+        {
+          id: "como_procura_profissional",
+          tipo: "multi",
+          texto: "6. Como costuma procurar profissionais?",
+          dica: "Pode marcar mais de uma opção.",
+          opcoes: ["Indicação de amigos ou familiares", "Instagram ou redes sociais", "Google", "Aplicativos especializados", "Convênio médico", "Nunca procurei"]
+        },
+        {
+          id: "influencia_escolha",
+          tipo: "multi",
+          texto: "7. O que mais influencia sua escolha de um profissional?",
+          dica: "Pode marcar mais de uma opção.",
+          opcoes: ["Preço", "Avaliações de outros clientes", "Formação e experiência", "Indicações de conhecidos", "Facilidade de agendamento", "Atendimento online ou próximo de casa"]
+        },
+        {
+          id: "funcionalidades_uteis",
+          tipo: "multi",
+          texto: "8. Quais funcionalidades seriam mais úteis para você? (Até 3)",
+          dica: "Marque no máximo 3 opções.",
+          opcoes: ["Encontrar profissionais de acordo com minhas necessidades", "Comparar perfis, especialidades e avaliações", "Agendar atendimentos pelo aplicativo", "Organizar hábitos e metas pessoais", "Acompanhar minha evolução", "Receber lembretes e notificações", "Nenhuma dessas funcionalidades"]
+        },
+        {
+          id: "situacao_uso",
+          tipo: "multi",
+          texto: "9. Qual situação mais faria você utilizar o Skyro?",
+          dica: "Pode marcar mais de uma opção.",
+          opcoes: ["Encontrar um profissional de confiança", "Criar e manter hábitos saudáveis", "Acompanhar minha evolução", "Organizar meus atendimentos", "Nenhuma dessas situações"]
+        },
+        {
+          id: "utilizaria",
+          tipo: "single",
+          texto: "10. Você utilizaria uma plataforma como o Skyro?",
+          opcoes: ["Sim, com certeza", "Provavelmente sim", "Ainda não sei", "Provavelmente não", "Não utilizaria"]
+        },
+        {
+          id: "o_que_precisa_existir",
+          tipo: "text",
+          texto: "11. O que precisaria existir no Skyro para você realmente querer utilizá-lo?",
+          placeholder: "Escreva com suas palavras",
+          opcional: true
+        },
+        {
+          id: "participar_testes",
+          tipo: "single",
+          texto: "12. Gostaria de participar gratuitamente dos primeiros testes do Skyro?",
+          opcoes: ["Sim, gostaria!", "Talvez, dependendo de como funcionar", "Não tenho interesse"]
+        },
+        {
+          id: "contato_nome",
+          tipo: "text",
+          texto: "13. Seu nome (opcional)",
+          placeholder: "Seu nome",
+          opcional: true
+        },
+        {
+          id: "contato_whatsapp_email",
+          tipo: "text",
+          texto: "14. Seu WhatsApp ou e-mail (opcional)",
+          placeholder: "Seu WhatsApp ou e-mail",
+          opcional: true
+        },
+        {
+          id: "autoriza_contato",
+          tipo: "single",
+          texto: "15. Você autoriza a Coubit a entrar em contato sobre os testes do Skyro?",
+          opcoes: ["Sim, autorizo", "Não autorizo"],
+          opcional: true
         },
         {
           id: "formato_atendimento",
@@ -272,10 +337,6 @@ window.SKYRO_PESQUISA = {
           texto: "Você aceitaria receber um convite para testar a Skyro antes do lançamento?",
           opcoes: ["Sim", "Não"]
         }
-        /*
-         * TODO: a pesquisa de usuários tem 4 páginas no Google Forms, mas só as
-         * 2 primeiras perguntas foram lidas. Envie as demais para completar esta lista.
-         */
       ]
     }
   }
