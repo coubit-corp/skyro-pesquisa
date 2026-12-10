@@ -13,10 +13,7 @@
  * Perguntas com opcional: true podem ser deixadas em branco.
  */
 window.SKYRO_PESQUISA = {
-  whatsapp: {
-    profissional: "https://chat.whatsapp.com/CJhT3ApvPZP59C3j9ksOly?s=cl&p=i&iam=2",
-    usuario: "https://chat.whatsapp.com/BQwGk3eP5q6Duz9laN9MI3?s=cl&p=i&iam=2"
-  },
+  whatsapp: "https://chat.whatsapp.com/J6grKyf23bW58Bs55zWLPJ",
 
   surveys: {
     profissional: {

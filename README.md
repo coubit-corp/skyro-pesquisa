@@ -81,9 +81,8 @@ function doPost(e) {
   original tem 4 páginas e as demais ainda precisam ser adicionadas (há um `TODO`
   no arquivo).
 
-## Links de WhatsApp
+## Link do WhatsApp
 
-Definidos em `questions.js`, em `whatsapp`:
+Definido em `questions.js`, em `whatsapp`. Um único grupo para todos (profissionais e usuários):
 
-- Profissionais: https://chat.whatsapp.com/CJhT3ApvPZP59C3j9ksOly?s=cl&p=i&iam=2
-- Usuários: https://chat.whatsapp.com/BQwGk3eP5q6Duz9laN9MI3?s=cl&p=i&iam=2
+- https://chat.whatsapp.com/J6grKyf23bW58Bs55zWLPJ
