@@ -421,8 +421,7 @@
   function renderDone(tipo) {
     state = null;
     var survey = pesquisa(tipo);
-    var grupo = DATA.whatsapp[tipo];
-    var nomeGrupo = tipo === "profissional" ? "profissionais" : "usuários";
+    var grupo = DATA.whatsapp;
     document.title = "Obrigado | Skyro";
 
     render([
@@ -431,7 +430,7 @@
         el("h1", { text: "Obrigado por participar!" }),
         el("p", { class: "muted", text: "Sua resposta da " + survey.titulo.toLowerCase() + " foi registrada. Ela ajuda a Skyro a ser feita do jeito certo." }),
         el("div", { class: "group-box" }, [
-          el("h2", { text: "Entre no grupo de " + nomeGrupo }),
+          el("h2", { text: "Entre no grupo da comunidade Skyro" }),
           el("p", { text: "Acompanhe as novidades, participe dos próximos testes e troque ideias com a comunidade Skyro." }),
           el("a", {
             class: "btn btn-whatsapp",
